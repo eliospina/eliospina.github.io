@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elizabeth Ospina · Economics and technology</title>
-<meta name="description" content="Economist working on economic models, legal rules and public data that can be checked: macroeconomic research with a citable DOI, Swedish bookkeeping and municipal VAT systems, a privacy-first care system and public-interest data projects.">
+<meta name="description" content="Economist working on economic models, legal rules and public data that can be checked: macroeconomic research with a citable DOI, Swedish bookkeeping and municipal VAT systems, a privacy-first care system, European hydropower screening and public-interest data projects.">
 <meta property="og:title" content="Elizabeth Ospina · Economics and technology">
 <meta property="og:description" content="Economic models, legal rules and public data that can be checked. Research, method and evidence for every project.">
 <meta property="og:type" content="website">
@@ -63,7 +63,7 @@
     <div class="figures">
       <div class="fig-item"><span class="value num">60%</span><span class="what">How often a standard forecast test wrongly rejects a true null, before and after Monte Carlo calibration.</span><span class="src">Economic Evolution Lab</span></div>
       <div class="fig-item"><span class="value num">1,710</span><span class="what">Open-access studies, each DOI checked in Crossref, behind the care system's crisis protocols.</span><span class="src">NeuroLjus</span></div>
-      <div class="fig-item"><span class="value num">760<small>+</small></span><span class="what">Automated tests across the projects below: correctness, validation and statistical size checks.</span><span class="src">Seven projects</span></div>
+      <div class="fig-item"><span class="value num">760<small>+</small></span><span class="what">Automated tests across the projects below: correctness, validation and statistical size checks.</span><span class="src">Eight projects</span></div>
       <div class="fig-item"><span class="value num">62,739</span><span class="what">Active public shelters in Sweden mapped, 98.8% matched to a street address.</span><span class="src">Bunker Now</span></div>
     </div>
   </section>
@@ -111,11 +111,11 @@
   <section id="work" class="wrap section">
     <div class="section-head">
       <p class="eyebrow"><span class="sec">§ 03</span>Work</p>
-      <p class="lead">Seven systems, each stated with its method, its evidence and its present limits. Every technical note was checked against the project's source code in October 2026.</p>
+      <p class="lead">Eight systems, each stated with its method, its evidence and its present limits. Every technical note was checked against the project's source code or verified build (October to December 2026).</p>
     </div>
 
     <div class="group">
-      <div class="group-head"><p class="eyebrow">Featured systems</p><p class="eyebrow">01 to 02</p></div>
+      <div class="group-head"><p class="eyebrow">Featured systems</p><p class="eyebrow">01 to 03</p></div>
 
       <article class="featured">
         <div class="research">
@@ -360,13 +360,182 @@
           </figure>
         </div>
       </article>
+
+      <article class="featured">
+        <div class="research">
+          <div>
+            <p class="idx-label">03</p>
+            <div class="tag-row"><span class="tag accent">Prototype</span><span class="tag">Energy</span><span class="tag">Applied economics</span><span class="tag">Norrsken Fixathon</span></div>
+            <h3>HydroTriage</h3>
+            <p class="claim-lg">Measure first. Build only where the river, the price, and the evidence agree.</p>
+            <p>Existing European hydropower plants discharge water with remaining kinetic energy. Which tailwater channels justify floating hydrokinetic turbines without new dams, and which should be measured or skipped first? HydroTriage runs a deterministic physical screening of 14 plants in 7 countries against four thresholds (distance, contiguous zone, Q95 depth, and P50 velocity), scoring evidence explicitly as measured, inferred, or missing. The economic model combines observed ENTSO-E day-ahead prices across 9 bidding zones with three sourced CAPEX benchmarks, 15-year post-tax cash flows, LCOE, NPV, and the inverse break-even CAPEX in €/kW across velocity scenarios. A read-only five-agent AI committee stress-tests each site; a human approves or rejects, with a SHA-256 audit chain.</p>
+            <p>Across 14 European sites screened (4 suitable, 7 uncertain, 3 not suitable), seven of fourteen lack open Q95 bathymetry. In the mid academic scenario (€3,200/kW, Santos et al. 2019), only 1 of 14 sites has positive NPV, and it is physically uncertain, so the decision is measure first for about €14,000 before committing roughly €1.13M. In northern Sweden (SE1/SE2, €41.84 to €43.21/MWh observed), 0 of 4 sites are viable in any scenario without subsidies or above-market PPAs. Live app verified 2026-12-23; TypeScript check and production build pass.</p>
+            <div class="finding">
+              <div><span class="value num">14</span><span class="what">European sites screened across 7 countries: 4 suitable, 7 uncertain, 3 not suitable; 7 lack open Q95 bathymetry.</span></div>
+              <div><span class="value num">1 / 14</span><span class="what">Positive NPV at €3,200/kW (mid academic scenario), physically uncertain: measure first (~€14,000) before committing ~€1.13M.</span></div>
+            </div>
+            <p class="limit-line"><span>Limit</span>Independent prototype, not investment advice. Channel velocity remains an assumption until ADCP measurement. CAPEX benchmarks are derived from published or company claims, not binding European supplier quotes. No automated test suite yet, and the code repository is still local.</p>
+            <div class="links"><a class="textlink" href="work/hydrotriage.html">Technical note</a><a class="textlink" href="https://hydrotriage-self.vercel.app" target="_blank" rel="noopener">Live prototype</a></div>
+          </div>
+          <figure class="plate diagram">
+            <svg class="d-desktop" viewBox="0 0 640 470" role="img" aria-labelledby="ht-title">
+              <title id="ht-title">Inverse break-even CAPEX in euros per kilowatt versus tailwater channel velocity at Freudenau (Danube, Austria, ENTSO-E AT observed mean 143.8 euros per MWh): 785 euros per kW at 1.3 m/s, 1,471 at 1.6 m/s, 2,279 at the 1.85 m/s P50 assumption, 2,882 at 2.0 m/s, and 5,637 at 2.5 m/s, compared against the 1,650 euros per kW SeaPattern claim and the 3,200 euros per kW mid academic benchmark.</title>
+              <g font-family="Geist, system-ui, sans-serif" font-size="11.5" fill="var(--ink)">
+                <text x="20" y="22" font-family="'Geist Mono', monospace" font-size="10" letter-spacing="1.2" fill="var(--accent)">FREUDENAU · DANUBE (AT) · ENTSO-E €143.8/MWh</text>
+                <text x="20" y="42" font-size="13" font-weight="500">Inverse break-even CAPEX (€/kW, NPV = 0) vs. tailwater velocity</text>
+
+                <rect x="76" y="56" width="520" height="28" rx="3" fill="var(--chip)" stroke="var(--rule)"/>
+                <text x="336" y="74" text-anchor="middle" font-size="11" fill="var(--mute)">↑ Conservative benchmark (NLR / NYSERDA 2026): €11,500/kW (above €6,000/kW scale)</text>
+
+                <g stroke="var(--rule)" stroke-width="1">
+                  <line x1="76" y1="106" x2="596" y2="106"/>
+                  <line x1="76" y1="152.7" x2="596" y2="152.7"/>
+                  <line x1="76" y1="199.3" x2="596" y2="199.3"/>
+                  <line x1="76" y1="246" x2="596" y2="246"/>
+                  <line x1="76" y1="292.7" x2="596" y2="292.7"/>
+                  <line x1="76" y1="339.3" x2="596" y2="339.3"/>
+                </g>
+                <line x1="76" y1="386" x2="596" y2="386" stroke="var(--ink)" stroke-width="1"/>
+                <line x1="76" y1="106" x2="76" y2="386" stroke="var(--ink)" stroke-width="1"/>
+
+                <g font-family="'Geist Mono', monospace" font-size="10.5" fill="var(--mute)" text-anchor="end">
+                  <text x="68" y="110">€6k</text>
+                  <text x="68" y="156.7">€5k</text>
+                  <text x="68" y="203.3">€4k</text>
+                  <text x="68" y="250">€3k</text>
+                  <text x="68" y="296.7">€2k</text>
+                  <text x="68" y="343.3">€1k</text>
+                  <text x="68" y="390">€0</text>
+                </g>
+
+                <line x1="76" y1="236.7" x2="596" y2="236.7" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="5 4"/>
+                <text x="84" y="230" font-size="11" fill="var(--accent)">Mid academic · €3,200/kW</text>
+
+                <line x1="76" y1="309" x2="596" y2="309" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <text x="590" y="302" text-anchor="end" font-size="11" fill="var(--mute)">SeaPattern claim · €1,650/kW</text>
+
+                <line x1="317.4" y1="184" x2="317.4" y2="386" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+                <rect x="92" y="118" width="244" height="66" rx="3" fill="var(--paper)" stroke="var(--accent)"/>
+                <text x="104" y="136" font-family="'Geist Mono', monospace" font-size="9.5" letter-spacing="0.8" fill="var(--accent)">P50 ASSUMPTION · 1.85 M/S</text>
+                <text x="104" y="154" font-size="11.5" font-weight="500">Break-even: €2,279/kW (1,975 MWh/yr)</text>
+                <text x="104" y="171" font-size="10.5" fill="var(--mute)">Below €3,200/kW mid case: measure first</text>
+
+                <polyline fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="113.1,349.4 131.7,344.9 150.3,340.1 168.9,335.0 187.4,329.5 206.0,323.6 224.6,317.3 243.1,310.7 261.7,303.6 280.3,296.0 298.9,288.1 317.4,279.6 336.0,270.8 354.6,261.4 373.1,251.5 391.7,241.1 410.3,230.3 428.9,218.8 447.4,206.9 466.0,194.3 484.6,181.2 503.1,167.6 521.7,153.3 540.3,138.4 558.9,122.9"/>
+
+                <circle cx="113.1" cy="349.4" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+                <circle cx="224.6" cy="317.4" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+                <circle cx="317.4" cy="279.6" r="5" fill="var(--accent)" stroke="var(--paper)" stroke-width="2"/>
+                <circle cx="373.1" cy="251.5" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+                <circle cx="558.9" cy="122.9" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+
+                <g font-family="'Geist Mono', monospace" font-size="10.5" fill="var(--ink)">
+                  <text x="113.1" y="368" text-anchor="middle">€785</text>
+                  <text x="232" y="334">€1,471</text>
+                  <text x="384" y="266">€2,882</text>
+                  <text x="548" y="127" text-anchor="end">€5,637</text>
+                </g>
+
+                <g font-family="'Geist Mono', monospace" font-size="10.5" fill="var(--mute)" text-anchor="middle">
+                  <text x="113.1" y="404">1.3</text>
+                  <text x="224.6" y="404">1.6</text>
+                  <text x="317.4" y="404" fill="var(--accent)" font-weight="500">1.85</text>
+                  <text x="373.1" y="404">2.0</text>
+                  <text x="558.9" y="404">2.5</text>
+                </g>
+                <text x="336" y="424" text-anchor="middle" font-size="11" fill="var(--mute)">Tailwater channel velocity (m/s)</text>
+
+                <g font-size="10.5" fill="var(--mute)">
+                  <line x1="76" y1="450" x2="96" y2="450" stroke="var(--ink)" stroke-width="2.2"/>
+                  <text x="103" y="454">Break-even curve (NPV = 0)</text>
+                  <line x1="274" y1="450" x2="294" y2="450" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="5 4"/>
+                  <text x="301" y="454">Mid academic (€3,200/kW)</text>
+                  <line x1="456" y1="450" x2="476" y2="450" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <text x="483" y="454">SeaPattern (€1,650/kW)</text>
+                </g>
+              </g>
+            </svg>
+            <svg class="d-mobile" viewBox="0 0 320 416" role="img" aria-labelledby="ht-title-m">
+              <title id="ht-title-m">Inverse break-even CAPEX in euros per kilowatt versus tailwater channel velocity at Freudenau (Danube, Austria, ENTSO-E AT observed mean 143.8 euros per MWh): 785 euros per kW at 1.3 m/s, 1,471 at 1.6 m/s, 2,279 at the 1.85 m/s P50 assumption, 2,882 at 2.0 m/s, and 5,637 at 2.5 m/s.</title>
+              <g font-family="Geist, system-ui, sans-serif" font-size="11" fill="var(--ink)">
+                <text x="12" y="16" font-family="'Geist Mono', monospace" font-size="9.5" letter-spacing="1" fill="var(--accent)">FREUDENAU · AT · €143.8/MWh</text>
+                <text x="12" y="34" font-size="12" font-weight="500">Break-even CAPEX (€/kW) vs. velocity</text>
+
+                <rect x="12" y="44" width="296" height="26" rx="3" fill="var(--chip)" stroke="var(--rule)"/>
+                <text x="160" y="61" text-anchor="middle" font-size="9.5" fill="var(--mute)">↑ Conservative (NLR 2026): €11,500/kW (above scale)</text>
+
+                <g stroke="var(--rule)" stroke-width="1">
+                  <line x1="48" y1="86" x2="300" y2="86"/>
+                  <line x1="48" y1="142.5" x2="300" y2="142.5"/>
+                  <line x1="48" y1="199" x2="300" y2="199"/>
+                  <line x1="48" y1="255.5" x2="300" y2="255.5"/>
+                </g>
+                <line x1="48" y1="312" x2="300" y2="312" stroke="var(--ink)" stroke-width="1"/>
+                <line x1="48" y1="86" x2="48" y2="312" stroke="var(--ink)" stroke-width="1"/>
+
+                <g font-family="'Geist Mono', monospace" font-size="9.5" fill="var(--mute)" text-anchor="end">
+                  <text x="42" y="90">€6k</text>
+                  <text x="42" y="146.5">€4.5k</text>
+                  <text x="42" y="203">€3k</text>
+                  <text x="42" y="259.5">€1.5k</text>
+                  <text x="42" y="315">€0</text>
+                </g>
+
+                <line x1="48" y1="191.5" x2="300" y2="191.5" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <text x="52" y="185" font-size="9.5" fill="var(--accent)">Mid academic €3,200</text>
+
+                <line x1="48" y1="249.8" x2="300" y2="249.8" stroke="var(--mute)" stroke-width="1.1" stroke-dasharray="3 3"/>
+                <text x="296" y="244" text-anchor="end" font-size="9.5" fill="var(--mute)">SeaPattern €1,650</text>
+
+                <line x1="165" y1="146" x2="165" y2="312" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+                <rect x="54" y="94" width="164" height="52" rx="3" fill="var(--paper)" stroke="var(--accent)"/>
+                <text x="62" y="109" font-family="'Geist Mono', monospace" font-size="8.5" letter-spacing="0.6" fill="var(--accent)">P50 ASSUMPTION · 1.85 M/S</text>
+                <text x="62" y="125" font-size="10.5" font-weight="500">Break-even: €2,279/kW</text>
+                <text x="62" y="139" font-size="9.5" fill="var(--mute)">Below €3,200: measure first</text>
+
+                <polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="66.0,282.4 75.0,278.8 84.0,275.0 93.0,270.8 102.0,266.4 111.0,261.7 120.0,256.6 129.0,251.2 138.0,245.5 147.0,239.4 156.0,233.0 165.0,226.2 174.0,219.0 183.0,211.4 192.0,203.5 201.0,195.1 210.0,186.3 219.0,177.1 228.0,167.4 237.0,157.3 246.0,146.7 255.0,135.7 264.0,124.2 273.0,112.2 282.0,99.7"/>
+
+                <circle cx="66" cy="282.4" r="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+                <circle cx="120" cy="256.6" r="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+                <circle cx="165" cy="226.2" r="4.5" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.8"/>
+                <circle cx="192" cy="203.4" r="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+                <circle cx="282" cy="99.7" r="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+
+                <g font-family="'Geist Mono', monospace" font-size="9.5" fill="var(--ink)">
+                  <text x="66" y="298" text-anchor="middle">€785</text>
+                  <text x="200" y="216">€2,882</text>
+                  <text x="274" y="103" text-anchor="end">€5,637</text>
+                </g>
+
+                <g font-family="'Geist Mono', monospace" font-size="9.5" fill="var(--mute)" text-anchor="middle">
+                  <text x="66" y="328">1.3</text>
+                  <text x="120" y="328">1.6</text>
+                  <text x="165" y="328" fill="var(--accent)" font-weight="500">1.85</text>
+                  <text x="192" y="328">2.0</text>
+                  <text x="282" y="328">2.5</text>
+                </g>
+                <text x="174" y="346" text-anchor="middle" font-size="10" fill="var(--mute)">Tailwater channel velocity (m/s)</text>
+
+                <g font-size="10" fill="var(--mute)">
+                  <line x1="12" y1="368" x2="30" y2="368" stroke="var(--ink)" stroke-width="2"/>
+                  <text x="37" y="372">Break-even CAPEX curve (NPV = 0)</text>
+                  <line x1="12" y1="386" x2="30" y2="386" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <text x="37" y="390">Mid academic · €3,200/kW (Santos et al. 2019)</text>
+                  <line x1="12" y1="404" x2="30" y2="404" stroke="var(--mute)" stroke-width="1.1" stroke-dasharray="3 3"/>
+                  <text x="37" y="408">SeaPattern claim · €1,650/kW</text>
+                </g>
+              </g>
+            </svg>
+            <figcaption><b>Fig. 4</b>Break-even CAPEX (€/kW, 15-year post-tax NPV = 0) across tailwater velocity scenarios at Freudenau (Danube, Austria; ENTSO-E AT observed 12-month mean €143.8/MWh). At the 1.85 m/s P50 assumption (€2,279/kW), Freudenau sits below the €3,200/kW academic benchmark (Santos et al. 2019) and calls for ADCP velocity measurement before committing capital.</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
 
     <div class="group">
-      <div class="group-head"><p class="eyebrow">Further work</p><p class="eyebrow">03 to 06</p></div>
+      <div class="group-head"><p class="eyebrow">Further work</p><p class="eyebrow">04 to 07</p></div>
 
       <article class="project">
-        <div class="idx">03</div>
+        <div class="idx">04</div>
         <div>
           <h3>Nicho Radar</h3>
           <p class="claim">Where Nordic public money buys the same software again and again.</p>
@@ -384,7 +553,7 @@
       </article>
 
       <article class="project">
-        <div class="idx">04</div>
+        <div class="idx">05</div>
         <div>
           <h3>Neuromesure</h3>
           <p class="claim">Thinking time, measured with a taxonomy from cognitive science.</p>
@@ -402,7 +571,7 @@
       </article>
 
       <article class="project">
-        <div class="idx">05</div>
+        <div class="idx">06</div>
         <div>
           <h3>Ojo al Giro</h3>
           <p class="claim">Promised earthquake aid, each figure traced to its source.</p>
@@ -420,7 +589,7 @@
       </article>
 
       <article class="project">
-        <div class="idx">06</div>
+        <div class="idx">07</div>
         <div>
           <h3>Bunker Now</h3>
           <p class="claim">The nearest shelter, in your language, in one tap.</p>
@@ -453,6 +622,7 @@
             <th scope="col">Economic<br>Evolution Lab</th>
             <th scope="col">Revisor<br>App</th>
             <th scope="col">Revisor<br>Kommun</th>
+            <th scope="col">Hydro<br>Triage</th>
             <th scope="col">Nicho<br>Radar</th>
             <th scope="col">Neuro­Ljus</th>
             <th scope="col">Neuro­mesure</th>
@@ -461,16 +631,17 @@
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Structural macroeconomic models<span>DSGE, RBC, perturbation solution</span></th><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><th scope="row">Forecast evaluation and inference<span>Clark-West, Giacomini-White, Monte Carlo</span></th><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><th scope="row">Law and policy as code<span>Statutes, case law, official tables</span></th><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td></tr>
-          <tr><th scope="row">Accounting and reconciliation<span>Double entry, ledgers, audit trails</span></th><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td></tr>
-          <tr><th scope="row">Public data with provenance<span>Sources, checksums, dated rates</span></th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td></tr>
-          <tr><th scope="row">Constrained language models<span>Schemas, tools, fallbacks</span></th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td></tr>
-          <tr><th scope="row">Measurement design<span>Taxonomies, descriptive metrics</span></th><td></td><td></td><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td></tr>
-          <tr><th scope="row">On-device computer vision<span>Face and hand landmarks</span></th><td></td><td></td><td></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td></tr>
-          <tr><th scope="row">Geospatial analysis<span>Distance, projection, point-in-polygon</span></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td></tr>
-          <tr><th scope="row">Automated testing<span>Unit, validation and size tests</span></th><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td></tr>
+          <tr><th scope="row">Structural macroeconomic models<span>DSGE, RBC, perturbation solution</span></th><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Forecast evaluation and inference<span>Clark-West, Giacomini-White, Monte Carlo</span></th><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Project economics and screening<span>Cash flows, LCOE, NPV, break-even</span></th><td></td><td></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Law and policy as code<span>Statutes, case law, official tables</span></th><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td></tr>
+          <tr><th scope="row">Accounting and reconciliation<span>Double entry, ledgers, audit trails</span></th><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td></tr>
+          <tr><th scope="row">Public data with provenance<span>Sources, checksums, dated rates</span></th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td></tr>
+          <tr><th scope="row">Constrained language models<span>Schemas, tools, fallbacks</span></th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td></tr>
+          <tr><th scope="row">Measurement design<span>Taxonomies, descriptive metrics</span></th><td></td><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td></tr>
+          <tr><th scope="row">On-device computer vision<span>Face and hand landmarks</span></th><td></td><td></td><td></td><td></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Geospatial analysis<span>Distance, projection, point-in-polygon</span></th><td></td><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td></td><td></td><td></td><td><span class="dot" role="img" aria-label="core"></span></td></tr>
+          <tr><th scope="row">Automated testing<span>Unit, validation and size tests</span></th><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td><span class="dot" role="img" aria-label="core"></span></td><td></td></tr>
         </tbody>
       </table>
     </div>

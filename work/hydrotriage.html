@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HydroTriage · Elizabeth Ospina</title>
+<meta name="description" content="Deterministic physical screening and economic break-even analysis of 14 European hydropower tailwater channels across 7 countries, with observed ENTSO-E prices, three sourced CAPEX benchmarks, a read-only five-agent committee and a SHA-256 audit chain.">
+<meta property="og:title" content="HydroTriage, a technical note by Elizabeth Ospina">
+<meta property="og:description" content="Deterministic physical screening and economic break-even analysis of 14 European hydropower tailwater channels across 7 countries, with observed ENTSO-E prices, three sourced CAPEX benchmarks, a read-only five-agent committee and a SHA-256 audit chain.">
+<script>(function(){var s;try{s=localStorage.getItem('eo-theme')}catch(e){}var t=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="wrap site-header">
+  <a href="../index.html" class="brand">Elizabeth Ospina<small>Economist</small></a>
+  <nav class="nav" aria-label="Main">
+    <a href="../index.html#research">Research</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#methods">Methods</a>
+    <a href="../index.html#contact">Contact</a>
+    <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><span></span></button>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="note-hero">
+    <a class="back" href="../index.html#work">All work</a>
+    <h1>HydroTriage</h1>
+    <div class="note-meta"><span class="tag accent">Prototype</span><span>Technical note</span><span>Elizabeth Ospina</span><span>December 2026</span></div>
+  </div>
+  <div class="note-layout">
+    <dl class="keyfacts">
+      <div><dt>Type</dt><dd>Prototype (Norrsken Fixathon)</dd></div>
+      <div><dt>Field</dt><dd>Energy, applied economics</dd></div>
+      <div><dt>Sites</dt><dd>14 hydropower plants in 7 European countries</dd></div>
+      <div><dt>Prices</dt><dd>Observed ENTSO-E day-ahead across 9 bidding zones</dd></div>
+      <div><dt>Benchmarks</dt><dd>3 sourced CAPEX cases (€1,650, €3,200, €11,500/kW)</dd></div>
+      <div><dt>Governance</dt><dd>Read-only 5-agent committee, human gate, SHA-256 audit chain</dd></div>
+      <div><dt>Prototype</dt><dd><a href="https://hydrotriage-self.vercel.app" target="_blank" rel="noopener">hydrotriage-self.vercel.app</a></dd></div>
+    </dl>
+    <article class="prose">
+    <p class="abstract">Measure first. Build only where the river, the price, and the evidence agree. Existing European hydropower plants discharge water with remaining kinetic energy; HydroTriage screens which tailwater channels justify floating hydrokinetic turbines without new dams, and which should be measured or skipped first.</p>
+
+    <h2>Physical screening and evidence scoring</h2>
+    <p>Fourteen European hydropower plants across seven countries (Austria, France, Italy, Norway, Spain, Sweden and Switzerland) are screened deterministically against four physical thresholds:</p>
+    <ul>
+      <li><strong>Downstream distance:</strong> at most 1.0 km from the powerhouse discharge.</li>
+      <li><strong>Contiguous channel zone:</strong> at least 10 m by 20 m of unobstructed tailwater.</li>
+      <li><strong>Q95 low-water depth:</strong> at least 5.0 m so floating turbines stay clear of the bed.</li>
+      <li><strong>P50 flow velocity:</strong> above 1.3 m/s, since hydrokinetic power scales with the cube of velocity.</li>
+    </ul>
+    <p>Every physical input is tagged explicitly as <code>measured</code>, <code>inferred</code>, or <code>missing</code>. Missing bathymetry cannot be smoothed over into a build recommendation: seven of the fourteen sites lack open Q95 depth data and are classified as uncertain until surveyed.</p>
+
+    <div class="table-box">
+    <table>
+      <thead><tr><th>Screening outcome</th><th>Sites</th><th>Share</th></tr></thead>
+      <tbody>
+        <tr><td>Suitable (all 4 thresholds met)</td><td>4 (Freudenau, Génissiat, Olidan, Stornorrfors)</td><td>29%</td></tr>
+        <tr><td>Uncertain (missing open Q95 bathymetry)</td><td>7 (Isola Serafini, Tonstad, Aldeadávila, Älvkarleby, Krångede, Porjus, Harsprånget)</td><td>50%</td></tr>
+        <tr><td>Not suitable (fails velocity or geometry)</td><td>3 (Bergeforsen, Trängslet, Laufenburg)</td><td>21%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Economic model and break-even curve</h2>
+    <p>The financial engine pairs observed ENTSO-E day-ahead electricity prices across 9 European bidding zones with three sourced CAPEX benchmarks, 15-year post-tax cash flows, all-in LCOE, NPV, and the inverse break-even CAPEX in €/kW across tailwater velocity scenarios:</p>
+    <ul>
+      <li><strong>Conservative (€11,500/kW):</strong> published estimate derived from National Laboratory of the Rockies (NLR) for NYSERDA (2026, Report No. 26-04).</li>
+      <li><strong>Mid academic (€3,200/kW):</strong> published river-hydrokinetic benchmark derived from dos Santos et al. (2019), <em>Renewable Energy</em>.</li>
+      <li><strong>SeaPattern (€1,650/kW):</strong> unverified company claim from SeaPattern Sweden AB (2025).</li>
+    </ul>
+
+    <figure class="plate diagram">
+      <svg class="d-desktop" viewBox="0 0 640 470" role="img" aria-labelledby="ht-note-title">
+        <title id="ht-note-title">Inverse break-even CAPEX in euros per kilowatt versus tailwater channel velocity at Freudenau (Danube, Austria, ENTSO-E AT observed mean 143.8 euros per MWh): 785 euros per kW at 1.3 m/s, 1,471 at 1.6 m/s, 2,279 at the 1.85 m/s P50 assumption, 2,882 at 2.0 m/s, and 5,637 at 2.5 m/s, compared against the 1,650 euros per kW SeaPattern claim and the 3,200 euros per kW mid academic benchmark.</title>
+        <g font-family="Geist, system-ui, sans-serif" font-size="11.5" fill="var(--ink)">
+          <text x="20" y="22" font-family="'Geist Mono', monospace" font-size="10" letter-spacing="1.2" fill="var(--accent)">FREUDENAU · DANUBE (AT) · ENTSO-E €143.8/MWh</text>
+          <text x="20" y="42" font-size="13" font-weight="500">Inverse break-even CAPEX (€/kW, NPV = 0) vs. tailwater velocity</text>
+
+          <rect x="76" y="56" width="520" height="28" rx="3" fill="var(--chip)" stroke="var(--rule)"/>
+          <text x="336" y="74" text-anchor="middle" font-size="11" fill="var(--mute)">↑ Conservative benchmark (NLR / NYSERDA 2026): €11,500/kW (above €6,000/kW scale)</text>
+
+          <g stroke="var(--rule)" stroke-width="1">
+            <line x1="76" y1="106" x2="596" y2="106"/>
+            <line x1="76" y1="152.7" x2="596" y2="152.7"/>
+            <line x1="76" y1="199.3" x2="596" y2="199.3"/>
+            <line x1="76" y1="246" x2="596" y2="246"/>
+            <line x1="76" y1="292.7" x2="596" y2="292.7"/>
+            <line x1="76" y1="339.3" x2="596" y2="339.3"/>
+          </g>
+          <line x1="76" y1="386" x2="596" y2="386" stroke="var(--ink)" stroke-width="1"/>
+          <line x1="76" y1="106" x2="76" y2="386" stroke="var(--ink)" stroke-width="1"/>
+
+          <g font-family="'Geist Mono', monospace" font-size="10.5" fill="var(--mute)" text-anchor="end">
+            <text x="68" y="110">€6k</text>
+            <text x="68" y="156.7">€5k</text>
+            <text x="68" y="203.3">€4k</text>
+            <text x="68" y="250">€3k</text>
+            <text x="68" y="296.7">€2k</text>
+            <text x="68" y="343.3">€1k</text>
+            <text x="68" y="390">€0</text>
+          </g>
+
+          <line x1="76" y1="236.7" x2="596" y2="236.7" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <text x="84" y="230" font-size="11" fill="var(--accent)">Mid academic · €3,200/kW</text>
+
+          <line x1="76" y1="309" x2="596" y2="309" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="590" y="302" text-anchor="end" font-size="11" fill="var(--mute)">SeaPattern claim · €1,650/kW</text>
+
+          <line x1="317.4" y1="184" x2="317.4" y2="386" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+          <rect x="92" y="118" width="244" height="66" rx="3" fill="var(--paper)" stroke="var(--accent)"/>
+          <text x="104" y="136" font-family="'Geist Mono', monospace" font-size="9.5" letter-spacing="0.8" fill="var(--accent)">P50 ASSUMPTION · 1.85 M/S</text>
+          <text x="104" y="154" font-size="11.5" font-weight="500">Break-even: €2,279/kW (1,975 MWh/yr)</text>
+          <text x="104" y="171" font-size="10.5" fill="var(--mute)">Below €3,200/kW mid case: measure first</text>
+
+          <polyline fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="113.1,349.4 131.7,344.9 150.3,340.1 168.9,335.0 187.4,329.5 206.0,323.6 224.6,317.3 243.1,310.7 261.7,303.6 280.3,296.0 298.9,288.1 317.4,279.6 336.0,270.8 354.6,261.4 373.1,251.5 391.7,241.1 410.3,230.3 428.9,218.8 447.4,206.9 466.0,194.3 484.6,181.2 503.1,167.6 521.7,153.3 540.3,138.4 558.9,122.9"/>
+
+          <circle cx="113.1" cy="349.4" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+          <circle cx="224.6" cy="317.4" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+          <circle cx="317.4" cy="279.6" r="5" fill="var(--accent)" stroke="var(--paper)" stroke-width="2"/>
+          <circle cx="373.1" cy="251.5" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+          <circle cx="558.9" cy="122.9" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+
+          <g font-family="'Geist Mono', monospace" font-size="10.5" fill="var(--ink)">
+            <text x="113.1" y="368" text-anchor="middle">€785</text>
+            <text x="232" y="334">€1,471</text>
+            <text x="384" y="266">€2,882</text>
+            <text x="548" y="127" text-anchor="end">€5,637</text>
+          </g>
+
+          <g font-family="'Geist Mono', monospace" font-size="10.5" fill="var(--mute)" text-anchor="middle">
+            <text x="113.1" y="404">1.3</text>
+            <text x="224.6" y="404">1.6</text>
+            <text x="317.4" y="404" fill="var(--accent)" font-weight="500">1.85</text>
+            <text x="373.1" y="404">2.0</text>
+            <text x="558.9" y="404">2.5</text>
+          </g>
+          <text x="336" y="424" text-anchor="middle" font-size="11" fill="var(--mute)">Tailwater channel velocity (m/s)</text>
+
+          <g font-size="10.5" fill="var(--mute)">
+            <line x1="76" y1="450" x2="96" y2="450" stroke="var(--ink)" stroke-width="2.2"/>
+            <text x="103" y="454">Break-even curve (NPV = 0)</text>
+            <line x1="274" y1="450" x2="294" y2="450" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="5 4"/>
+            <text x="301" y="454">Mid academic (€3,200/kW)</text>
+            <line x1="456" y1="450" x2="476" y2="450" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="483" y="454">SeaPattern (€1,650/kW)</text>
+          </g>
+        </g>
+      </svg>
+      <svg class="d-mobile" viewBox="0 0 320 416" role="img" aria-labelledby="ht-note-title-m">
+        <title id="ht-note-title-m">Inverse break-even CAPEX in euros per kilowatt versus tailwater channel velocity at Freudenau (Danube, Austria, ENTSO-E AT observed mean 143.8 euros per MWh): 785 euros per kW at 1.3 m/s, 1,471 at 1.6 m/s, 2,279 at the 1.85 m/s P50 assumption, 2,882 at 2.0 m/s, and 5,637 at 2.5 m/s.</title>
+        <g font-family="Geist, system-ui, sans-serif" font-size="11" fill="var(--ink)">
+          <text x="12" y="16" font-family="'Geist Mono', monospace" font-size="9.5" letter-spacing="1" fill="var(--accent)">FREUDENAU · AT · €143.8/MWh</text>
+          <text x="12" y="34" font-size="12" font-weight="500">Break-even CAPEX (€/kW) vs. velocity</text>
+
+          <rect x="12" y="44" width="296" height="26" rx="3" fill="var(--chip)" stroke="var(--rule)"/>
+          <text x="160" y="61" text-anchor="middle" font-size="9.5" fill="var(--mute)">↑ Conservative (NLR 2026): €11,500/kW (above scale)</text>
+
+          <g stroke="var(--rule)" stroke-width="1">
+            <line x1="48" y1="86" x2="300" y2="86"/>
+            <line x1="48" y1="142.5" x2="300" y2="142.5"/>
+            <line x1="48" y1="199" x2="300" y2="199"/>
+            <line x1="48" y1="255.5" x2="300" y2="255.5"/>
+          </g>
+          <line x1="48" y1="312" x2="300" y2="312" stroke="var(--ink)" stroke-width="1"/>
+          <line x1="48" y1="86" x2="48" y2="312" stroke="var(--ink)" stroke-width="1"/>
+
+          <g font-family="'Geist Mono', monospace" font-size="9.5" fill="var(--mute)" text-anchor="end">
+            <text x="42" y="90">€6k</text>
+            <text x="42" y="146.5">€4.5k</text>
+            <text x="42" y="203">€3k</text>
+            <text x="42" y="259.5">€1.5k</text>
+            <text x="42" y="315">€0</text>
+          </g>
+
+          <line x1="48" y1="191.5" x2="300" y2="191.5" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="52" y="185" font-size="9.5" fill="var(--accent)">Mid academic €3,200</text>
+
+          <line x1="48" y1="249.8" x2="300" y2="249.8" stroke="var(--mute)" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <text x="296" y="244" text-anchor="end" font-size="9.5" fill="var(--mute)">SeaPattern €1,650</text>
+
+          <line x1="165" y1="146" x2="165" y2="312" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+          <rect x="54" y="94" width="164" height="52" rx="3" fill="var(--paper)" stroke="var(--accent)"/>
+          <text x="62" y="109" font-family="'Geist Mono', monospace" font-size="8.5" letter-spacing="0.6" fill="var(--accent)">P50 ASSUMPTION · 1.85 M/S</text>
+          <text x="62" y="125" font-size="10.5" font-weight="500">Break-even: €2,279/kW</text>
+          <text x="62" y="139" font-size="9.5" fill="var(--mute)">Below €3,200: measure first</text>
+
+          <polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="66.0,282.4 75.0,278.8 84.0,275.0 93.0,270.8 102.0,266.4 111.0,261.7 120.0,256.6 129.0,251.2 138.0,245.5 147.0,239.4 156.0,233.0 165.0,226.2 174.0,219.0 183.0,211.4 192.0,203.5 201.0,195.1 210.0,186.3 219.0,177.1 228.0,167.4 237.0,157.3 246.0,146.7 255.0,135.7 264.0,124.2 273.0,112.2 282.0,99.7"/>
+
+          <circle cx="66" cy="282.4" r="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+          <circle cx="120" cy="256.6" r="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+          <circle cx="165" cy="226.2" r="4.5" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.8"/>
+          <circle cx="192" cy="203.4" r="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+          <circle cx="282" cy="99.7" r="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+
+          <g font-family="'Geist Mono', monospace" font-size="9.5" fill="var(--ink)">
+            <text x="66" y="298" text-anchor="middle">€785</text>
+            <text x="200" y="216">€2,882</text>
+            <text x="274" y="103" text-anchor="end">€5,637</text>
+          </g>
+
+          <g font-family="'Geist Mono', monospace" font-size="9.5" fill="var(--mute)" text-anchor="middle">
+            <text x="66" y="328">1.3</text>
+            <text x="120" y="328">1.6</text>
+            <text x="165" y="328" fill="var(--accent)" font-weight="500">1.85</text>
+            <text x="192" y="328">2.0</text>
+            <text x="282" y="328">2.5</text>
+          </g>
+          <text x="174" y="346" text-anchor="middle" font-size="10" fill="var(--mute)">Tailwater channel velocity (m/s)</text>
+
+          <g font-size="10" fill="var(--mute)">
+            <line x1="12" y1="368" x2="30" y2="368" stroke="var(--ink)" stroke-width="2"/>
+            <text x="37" y="372">Break-even CAPEX curve (NPV = 0)</text>
+            <line x1="12" y1="386" x2="30" y2="386" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="37" y="390">Mid academic · €3,200/kW (Santos et al. 2019)</text>
+            <line x1="12" y1="404" x2="30" y2="404" stroke="var(--mute)" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <text x="37" y="408">SeaPattern claim · €1,650/kW</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Break-even CAPEX (€/kW, 15-year post-tax NPV = 0) across tailwater velocity scenarios at Freudenau (Danube, Austria; ENTSO-E AT 12-month observed mean €143.8/MWh). Because hydrokinetic power scales with velocity cubed, break-even CAPEX rises steeply from €785/kW at 1.3 m/s to €5,637/kW at 2.5 m/s; at the 1.85 m/s P50 assumption (€2,279/kW), Freudenau sits below the €3,200/kW academic benchmark (Santos et al. 2019).</figcaption>
+    </figure>
+
+    <h2>Committee review and audit chain</h2>
+    <p>A read-only five-agent AI committee stress-tests each site in three stages without mutating model numbers:</p>
+    <ul>
+      <li><strong>Stage 1 (Specialists):</strong> Hydraulic Engineer, Market Economist, and Risk &amp; Permits review the four physical thresholds, velocity sensitivity, observed ENTSO-E prices, fish migration, winter ice, navigation and water-court permitting.</li>
+      <li><strong>Stage 2 (Adversarial review):</strong> The Challenger hunts blind spots, assumption biases and unverified claims.</li>
+      <li><strong>Stage 3 (Final gate):</strong> The Safety Auditor checks numeric consistency and contradictions, then seals the record in a SHA-256 audit chain. A human approves or rejects every recommendation.</li>
+    </ul>
+
+    <h2>Evidence</h2>
+    <ul>
+      <li><strong>14 European sites screened:</strong> 4 suitable, 7 uncertain, 3 not suitable. Seven of fourteen lack open Q95 bathymetry.</li>
+      <li><strong>Mid academic scenario (€3,200/kW, Santos et al. 2019):</strong> only 1 of 14 sites has positive NPV, and it is physically uncertain, so the decision is measure first for about €14,000 before committing roughly €1.13M.</li>
+      <li><strong>Northern Sweden (SE1/SE2, €41.84 to €43.21/MWh observed):</strong> 0 of 4 sites are viable in any scenario without subsidies or above-market PPAs.</li>
+      <li><strong>Build verification:</strong> live app verified 2026-12-23; TypeScript check and production build pass.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Independent prototype, not investment advice.</li>
+      <li>Channel velocity remains an assumption until ADCP measurement.</li>
+      <li>CAPEX benchmarks are derived from published or company claims, not binding European supplier quotes.</li>
+      <li>No automated test suite yet, and the code repository is still local.</li>
+    </ul>
+
+    <h2>References and links</h2>
+    <ul class="refs">
+      <li><a href="https://hydrotriage-self.vercel.app" target="_blank" rel="noopener">Live prototype (hydrotriage-self.vercel.app)</a></li>
+      <li>dos Santos, I. F. S. et al. (2019). Assessment of potential hydrokinetic energy in river channels. <em>Renewable Energy</em>, 143, 648 to 662.</li>
+      <li>National Laboratory of the Rockies (NLR) for NYSERDA (2026). Report No. 26-04 (marine and hydrokinetic cost benchmark).</li>
+      <li>ENTSO-E Transparency Platform: observed day-ahead electricity prices across 9 European bidding zones.</li>
+    </ul>
+      <p class="verified">Live prototype and figures verified on 23 December 2026. TypeScript check and production build pass; the code repository is currently local.</p>
+    </article>
+  </div>
+  <nav class="next" aria-label="More work">
+    <div><span>Previous</span><a href="revisor.html">Revisor App and Revisor Kommun</a></div>
+    <div style="text-align:right"><span>Next</span><a href="nicho-radar.html">Nicho Radar</a></div>
+  </nav>
+</main>
+<footer class="wrap site-footer">
+  <span>© 2026 Elizabeth Ospina · Stockholm</span>
+  <a href="../index.html">Home</a>
+</footer>
+<script>
+document.getElementById('theme-toggle').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('eo-theme',t)}catch(e){}});
+</script>
+</body>
+</html>
